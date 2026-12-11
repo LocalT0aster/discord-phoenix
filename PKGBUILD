@@ -1,6 +1,6 @@
 pkgname=discord-phoenix
 pkgver=2.0.101686
-pkgrel=1
+pkgrel=2
 pkgdesc="Discord Phoenix (development channel) desktop client with the account access gate patched"
 arch=('x86_64' 'aarch64')
 url="https://github.com/Vendicated/DiscordPhoenixPatcher"
@@ -61,7 +61,7 @@ package() {
   # 2.0.101081+ no longer ships a desktop entry or icons
   install -dm755 "$pkgdir/usr/share"
   cp -a "$srcdir/app/share/doc" "$pkgdir/usr/share/"
-  [[ -d $srcdir/app/share/icons ]] && cp -a "$srcdir/app/share/icons" "$pkgdir/usr/share/"
+  [[ -d $srcdir/app/share/icons ]] && cp -a "$srcdir/app/share/icons" "$pkgdir/usr/share/" || cp -a "$startdir/icons" "$pkgdir/usr/share/"
   install -Dm644 "$srcdir/discord-phoenix.desktop" \
     "$pkgdir/usr/share/applications/discord-phoenix.desktop"
 
